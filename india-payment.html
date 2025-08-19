@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>UPI QR — Pay ₹2999</title>
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    background:#0f1724;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    margin:0;
+    padding:20px;
+  }
+  .card{
+    background:rgba(255,255,255,0.04);
+    padding:24px;
+    border-radius:12px;
+    text-align:center;
+    max-width:420px;
+    width:100%;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  }
+  h1{ margin:0 0 8px; color:#ffd1e8; }
+  p{ margin:0 0 18px; color:#cfefff; }
+  .qr-wrap{ display:inline-block; background:#ffffff; padding:12px; border-radius:8px; }
+  img.qr { width: 230px; height:230px; display:block; }
+  .btn {
+    display:inline-block;
+    margin-top:16px;
+    padding:10px 18px;
+    border-radius:8px;
+    text-decoration:none;
+    color:#fff;
+    font-weight:600;
+    background:linear-gradient(90deg,#00a8ff,#ff66b2);
+  }
+  .small { font-size:13px; color:#dbefff; margin-top:12px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Pay ₹2,999</h1>
+  <p>Miss / Mrs India — Registration Fee</p>
+
+  <!-- clickable QR wrapper -->
+  <a id="qr-link" href="#" target="_blank" rel="noopener" aria-label="Open UPI app">
+    <div class="qr-wrap">
+      <img id="qr-img" class="qr" src="" alt="Scan to pay ₹2999">
+    </div>
+  </a>
+
+  <div>
+    <a id="open-upi" class="btn" href="#" target="_blank" rel="noopener">Open in UPI App</a>
+    <a id="download-qr" class="btn" style="background:#444;margin-left:8px" download="upi-pay-2999.png">Download QR</a>
+  </div>
+
+  <div class="small">UPI ID: <strong>vaidyapady-2@okhdfcbank</strong></div>
+  <div class="small" style="margin-top:6px">If clicking doesn't open your app on desktop, scan QR with mobile UPI app.</div>
+</div>
+
+<script>
+  // Build the UPI URI with amount locked
+  const upiID = "vaidyapady-2@okhdfcbank";
+  const payeeName = "Miss Mrs India";
+  const amount = "2999";
+  const upiURI = `upi://pay?pa=${encodeURIComponent(upiID)}&pn=${encodeURIComponent(payeeName)}&am=${encodeURIComponent(amount)}&cu=INR`;
+
+  // Create QR image URL via qrserver (properly encode the whole data parameter)
+  const qrApiBase = "https://api.qrserver.com/v1/create-qr-code/";
+  const qrData = encodeURIComponent(upiURI);
+  const qrSize = "300x300";
+  const qrUrl = `${qrApiBase}?data=${qrData}&size=${qrSize}`;
+
+  // Set image src and links
+  const qrImg = document.getElementById("qr-img");
+  const qrLink = document.getElementById("qr-link");
+  const openUpi = document.getElementById("open-upi");
+  const downloadBtn = document.getElementById("download-qr");
+
+  qrImg.src = qrUrl;
+  qrLink.href = upiURI;
+  openUpi.href = upiURI;
+  downloadBtn.href = qrUrl;
+
+  // For safety, clicking the image on desktop opens the QR file in a new tab,
+  // while on mobile it should open the UPI app directly.
+</script>
+
+</body>
+</html>
